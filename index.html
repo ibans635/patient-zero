@@ -47,6 +47,7 @@
       align-items: center;
       justify-content: center;
       padding: 28px 16px;
+      overflow-x: hidden;
       background-image:
         radial-gradient(ellipse at 50% 25%, rgba(9, 9, 9, 0.58) 0%, rgba(9, 9, 9, 0.94) 78%),
         url("assets/corridor_bg.jpg");
@@ -198,6 +199,7 @@
 
     .col {
       padding: 24px 28px;
+      min-width: 0;
     }
 
     .col + .col {
@@ -233,6 +235,8 @@
       background: var(--well);
       padding: 1px 5px;
       border: 1px solid var(--inner-border);
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .ext-links {
@@ -298,7 +302,9 @@
         justify-content: space-between;
       }
       .hash-bar code {
-        max-width: 24ch;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
       }
       footer {
         padding: 12px 18px;
