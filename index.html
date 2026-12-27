@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PATIENT ZERO — Official Windows Download</title>
+  <meta name="description" content="Download PATIENT ZERO v1.0 for Windows 10/11 — Complete all-in-one ZIP with Setup Installer, Native Launcher, Steam Spacewar & LAN Multiplayer, and VC++ x64 Runtime.">
+  <meta property="og:title" content="PATIENT ZERO — Official Windows Download">
+  <meta property="og:description" content="All-in-one Windows 10/11 ZIP package: Game, Native Launcher, Rust ECS, Steam & LAN Multiplayer, and Dependencies.">
+  <meta property="og:image" content="https://ibans635.github.io/patient-zero/assets/patient_zero_logo_white.png">
+  <link rel="icon" type="image/png" href="assets/patient_zero_icon.png">
+  <style>
+    :root {
+      --bg-deep: #090909;
+      --plate-top: #1f1f1f;
+      --plate-bot: #141414;
+      --well: #0f0f0f;
+      --outer-border: #040404;
+      --inner-border: #282828;
+      --gold: #c9964c;
+      --gold-hi: #dba95f;
+      --gold-lo: #9c7233;
+      --ink: #f4f3ef;
+      --muted: #b0ada6;
+      --good: #5cc982;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--ink);
+      font-family: Verdana, Geneva, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      background-image:
+        radial-gradient(ellipse at 50% 25%, rgba(9, 9, 9, 0.58) 0%, rgba(9, 9, 9, 0.94) 78%),
+        url("assets/corridor_bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    main.plate {
+      width: 100%;
+      max-width: 780px;
+      background: linear-gradient(180deg, var(--plate-top) 0%, var(--plate-bot) 100%);
+      border: 1px solid var(--outer-border);
+      outline: 1px solid var(--inner-border);
+      outline-offset: -2px;
+      border-top: 2px solid var(--gold);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    }
+
+    .hero {
+      padding: 34px 32px 26px;
+      text-align: center;
+      border-bottom: 1px solid var(--inner-border);
+    }
+
+    .logo {
+      display: block;
+      width: min(320px, 82%);
+      height: auto;
+      margin: 0 auto 18px;
+      user-select: none;
+    }
+
+    .lead {
+      max-width: 58ch;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 440px;
+      padding: 15px 24px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-lo) 100%);
+      color: #0d0d0d;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-transform: uppercase;
+      border: 1px solid var(--outer-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: background 120ms ease, transform 80ms ease;
+    }
+
+    .download-btn:hover,
+    .download-btn:focus-visible {
+      background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 100%);
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .download-btn:active {
+      transform: translateY(1px);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-strip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--good);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .hash-bar {
+      margin-top: 16px;
+      padding: 8px 12px;
+      background: var(--well);
+      border: 1px solid var(--inner-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hash-bar code {
+      font-family: Consolas, "Courier New", monospace;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 48ch;
+    }
+
+    .copy-btn {
+      background: #232323;
+      color: var(--ink);
+      border: 1px solid #3a3a3a;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      border-color: var(--gold);
+      color: var(--gold-hi);
+      outline: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--inner-border);
+    }
+
+    .col {
+      padding: 24px 28px;
+    }
+
+    .col + .col {
+      border-left: 1px solid var(--inner-border);
+    }
+
+    h2 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong, li code {
+      color: var(--ink);
+    }
+
+    li code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      background: var(--well);
+      padding: 1px 5px;
+      border: 1px solid var(--inner-border);
+    }
+
+    .ext-links {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--inner-border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    a.inline-link {
+      color: var(--gold-hi);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a.inline-link:hover {
+      color: var(--ink);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 28px;
+      background: var(--well);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .foot-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .foot-brand img {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 26px 18px 22px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .col {
+        padding: 20px 18px;
+      }
+      .col + .col {
+        border-left: none;
+        border-top: 1px solid var(--inner-border);
+      }
+      .hash-bar {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .hash-bar code {
+        max-width: 24ch;
+      }
+      footer {
+        padding: 12px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="plate">
+    <section class="hero">
+      <img class="logo" src="assets/patient_zero_logo_white.png" alt="PATIENT ZERO" width="968" height="529">
+      <p class="lead">
+        Complete Windows 10/11 all-in-one package for a fresh PC — includes the full game, native Launcher, Rust ECS engine, Steam (App 480) &amp; LAN online multiplayer, and required VC++ x64 runtime in a single ZIP.
+      </p>
+
+      <div class="cta-wrap">
+        <a class="download-btn" href="https://github.com/ibans635/patient-zero/releases/download/v1.0/PATIENT_ZERO_v1.0_Full_Setup.zip" download>
+          Download Full Package (.ZIP)
+        </a>
+        <div class="meta-strip">
+          <span><span class="status-dot" aria-hidden="true"></span><strong>v1.0 Release</strong></span>
+          <span>Size: <strong>277.7 MB</strong></span>
+          <span>OS: <strong>Windows 10 / 11 (64-bit)</strong></span>
+        </div>
+        <div class="hash-bar" title="SHA-256 checksum for PATIENT_ZERO_v1.0_Full_Setup.zip">
+          <span>SHA-256</span>
+          <code id="sha-val">f99a6fb3c711e85b50c706d4ff36fa3ee8f8e477bd660d34da6c66f3e01a9c40</code>
+          <button class="copy-btn" type="button" id="copy-sha">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="col">
+        <h2>Included in the ZIP</h2>
+        <ul>
+          <li><code>PATIENT_ZERO_Setup_v1.0.exe</code> — 64-bit Setup Installer (Game, Native Launcher, Rust ECS, Steam Spacewar 480 &amp; LAN Multiplayer, Uninstaller).</li>
+          <li><code>Dependencies\vc_redist.x64.exe</code> — Microsoft Visual C++ 2015–2022 Redistributable (x64) for clean Windows PCs.</li>
+          <li><code>Dependencies\Install_All_Dependencies.bat</code> — 1-click script that installs the runtime and opens Setup automatically.</li>
+          <li><code>README_PLAY_FIRST.txt</code> — Quick-start &amp; multiplayer setup instructions.</li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h2>How to Install &amp; Play</h2>
+        <ol>
+          <li><strong>Extract</strong> the entire <code>.zip</code> into a folder.</li>
+          <li>Run <code>Dependencies\Install_All_Dependencies.bat</code> on a fresh PC, or double-click <code>PATIENT_ZERO_Setup_v1.0.exe</code> directly.</li>
+          <li>Open <strong>PATIENT ZERO</strong> from your Desktop or Start Menu, pick your survivor name, and click <strong>PLAY PATIENT ZERO</strong>.</li>
+        </ol>
+        <div class="ext-links">
+          <strong>Multiplayer:</strong> Keep <a class="inline-link" href="https://store.steampowered.com/about/" target="_blank" rel="noopener">Steam</a> running for Spacewar (App 480) co-op, or play offline over LAN (UDP 24565). Requires a Vulkan 1.3 / DirectX 11 capable GPU with updated drivers.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="foot-brand">
+        <img src="assets/patient_zero_icon.png" alt="" width="18" height="18">
+        PATIENT ZERO v1.0 &middot; Codename NATURA
+      </span>
+      <a class="inline-link" href="https://github.com/ibans635/patient-zero/releases/tag/v1.0" target="_blank" rel="noopener">
+        View GitHub Release v1.0
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-sha");
+      var code = document.getElementById("sha-val");
+      if (!btn || !code || !navigator.clipboard) return;
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(code.textContent.trim()).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
